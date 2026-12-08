@@ -20,8 +20,8 @@ This review follows `FinalProject_Requirements_e89.docx`, the supplied slide tem
 | Standard cover | The supplied PowerPoint template provides the cover layout, crest, course details and typography. |
 | Methods, demonstration and pros and cons | The deck includes both methods, an editable process diagram, three charts, two notebook snapshots, the live demonstration plan and limitations. |
 | Speaker support | All slides have speaker notes. `15 minute youtube text.docx` is the current reading script. Its opening matches the first four abstract paragraphs. Two Word guides explain the recording plan. |
-| Short video | Pending. The shared opening has about 209 spoken words and uses slides 1 to 3. Check that the final video is no longer than 2:00. |
-| Long video | Pending. The script covers all 20 slides in about 14 to 15 minutes at a steady pace. It contains about 1,655 spoken words. Check the recorded duration. |
+| Short video | Pending. The shared opening has about 216 spoken words and uses slides 1 to 3. Check that the final video is no longer than 2:00. |
+| Long video | Pending. The script covers all 20 slides in about 14 to 15 minutes at a steady pace. It contains about 1,688 spoken words. Check the recorded duration. |
 | Video URLs in required places | Pending entries appear in the abstract, report and final slide. Replace them with the actual URLs after upload. |
 | Submission ZIP | `SemanticSearch_SchwartzbergPaul_Final.zip` contains the project files and stays below 30 MB. It excludes environments and model caches. |
 | Separate uploads | Upload the notebook, HTML, abstract, report and PowerPoint separately, as well as the ZIP. |

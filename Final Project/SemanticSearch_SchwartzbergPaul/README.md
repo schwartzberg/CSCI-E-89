@@ -41,13 +41,13 @@ The package pins primary dependencies. `environment-lock.txt` records all packag
 | Submission package | [ZIP](SemanticSearch_SchwartzbergPaul_Final.zip) |
 | Requirement review | [Review](REQUIREMENTS_REVIEW.md) |
 
-The Word abstract is also the report's first page. The report and abstract are separate files because the assignment requires separate uploads. The slide cover follows `FinalProject_PPT_Template_e89.pptx`. All 20 slides have white backgrounds. Use slides 1 to 3 for the short video. The first four paragraphs of the abstract are the shared opening in `15 minute youtube text.docx`. For the long video, read that opening again, then continue through slides 4 to 20. The Word script is the current reading text. The PowerPoint notes remain supplementary.
+The Word abstract is also the report's first page. The report and abstract are separate files because the assignment requires separate uploads. The slide cover follows `FinalProject_PPT_Template_e89.pptx`. All 20 slides have white backgrounds. Use slides 1 to 3 for the short video. The first four paragraphs of the abstract are the shared opening in `15 minute youtube text.docx`. For the long video, read that opening again, then continue through slides 4 to 20. The Word script is the current reading text. The PowerPoint notes contain the same narration, with timing cues and report references.
 
 ## Supporting files
 
 - Notebook and matching HTML: tutorial, executed comparisons and search demo.
 - `search_core.py`: retrieval, ranking, evaluation and reproducibility functions.
-- `data/benchmark.json`: the 500 paragraphs and 250 questions. Each question includes its expected answer and the paragraph number containing it. Fifty questions are for practice and 200 are for evaluation.
+- `data/benchmark.json`: the 500 paragraphs and 250 questions. Each question includes its expected answer and the paragraph number containing it. The same search and scoring code runs both the 50 practice questions and the 200 comparison questions. The practice scores are shown separately. Only the 200-question scores appear in the main charts. Neither run trains or changes the search methods.
 - `data/manifest.json`: selection procedure and predeclared comparison.
 - `data/pilot_excluded_sha256.json`: fingerprints used to check the original sample selection. The earlier trial and its folders are not needed to run the notebook.
 - `prepare_dataset.py`: optional reconstruction from the public source. Normal notebook runs use the included frozen sample.

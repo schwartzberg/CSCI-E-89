@@ -7600,7 +7600,26 @@ CSCI E-89 Deep Learning, final project topic 4, Fall 2026</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="2.-Connect-each-question-to-its-answer-paragraph">2. Connect each question to its answer paragraph<a class="anchor-link" href="#2.-Connect-each-question-to-its-answer-paragraph">¶</a></h2><p><strong>SQuAD</strong> means Stanford Question Answering Dataset. It supplies Wikipedia paragraphs, questions written about them and the answer text in each paragraph. We selected a small part of SQuAD v1.1 for this project.</p>
 <p>Our collection has <strong>500 paragraphs from 48 Wikipedia articles</strong>. An article is a whole Wikipedia page. Several of our paragraphs can come from the same article.</p>
-<p>We selected <strong>one existing question about each of 250 different paragraphs</strong>. We use <strong>50 questions</strong> to check the program and demonstrate searches. We use the other <strong>200 questions</strong> to measure how often BM25 and MiniLM find the paragraph containing the expected answer. Both groups search the same 500 paragraphs. Every selected question has its answer paragraph somewhere in that collection.</p>
+<p>We selected <strong>250 existing questions</strong> and divided them into two groups:</p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th>How we use the results</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>50 practice questions</td>
+<td>A smaller run for trying searches and inspecting results</td>
+</tr>
+<tr>
+<td>200 comparison questions</td>
+<td>The results used in the charts and headline scores</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Both groups use exactly the same search and scoring code.</strong> Each question searches all 500 paragraphs. The practice run does not train or change either method. Its scores appear separately and do not count towards the main comparison. Each question has its answer paragraph somewhere in the collection.</p>
 <h3 id="The-Cuba-question-in-the-JSON-file">The Cuba question in the JSON file<a class="anchor-link" href="#The-Cuba-question-in-the-JSON-file">¶</a></h3><p>The file has two lists: <code>documents</code> holds the paragraphs and <code>queries</code> holds the questions. For the Cuba question:</p>
 <table>
 <thead>
@@ -7628,7 +7647,8 @@ CSCI E-89 Deep Learning, final project topic 4, Fall 2026</p>
 </tr>
 </tbody>
 </table>
-<p>Python counts list positions from zero, so <code>documents[172]</code> is the 173rd item. The paragraph comes from the article <strong>Imperialism</strong>. The article title is a label, not the answer. The answer words occur inside the paragraph, as shown below. The two answer forms refer to the same country.</p>
+<p>Python counts list positions from zero, so <code>documents[172]</code> is the 173rd item. The paragraph comes from the article <strong>Imperialism</strong>. <strong>Imperialism is the article title. It is not used to score the search.</strong> The answer words occur inside the paragraph, as shown below. The two answer forms refer to the same country.</p>
+<p>The scoring label is <strong><code>gold_doc</code></strong>, the recorded number of the expected answer paragraph. The program checks where that paragraph appears in the results. The <code>answers</code> field gives the answer words for a reader to check. Article titles and answer words do not determine the search score.</p>
 <h3 id="What-each-search-method-receives">What each search method receives<a class="anchor-link" href="#What-each-search-method-receives">¶</a></h3><p>Both methods receive a question and search for matching text in the 500 Wikipedia paragraphs. <strong>We do not give either method the expected answer or tell it which paragraph to choose.</strong> After the search, the program checks where the expected paragraph appeared. Article titles help us identify the returned passages.</p>
 <p>The 50 practice questions and 200 evaluation questions refer to different paragraphs. Those paragraphs can still come from the same Wikipedia article. We selected both groups from SQuAD's public development data. We did not use its hidden official test data.</p>
 <p>We chose short paragraphs so MiniLM can read each one in full. Its limit here is <strong>256 tokens</strong>, including its start and end markers. A token is a word or word part. Longer paragraphs would be cut off, so they were left out.</p>
@@ -8091,7 +8111,7 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </table>
 <p>For MRR@10, first place earns 1 point, second place 1/2 and fifth place 1/5. A position after tenth earns 0. The score is the average over the questions.</p>
 <p>Here, <strong>correct means finding SQuAD's expected paragraph</strong>. A different paragraph might also answer the question, but this check would not count it. The program returns passages. It does not write answer text.</p>
-<p>The 50 practice questions are shown separately from the 200 evaluation questions. The search times are in milliseconds, or thousandths of a second. They include comparing and sorting passages after preparation.</p>
+<p>The next cell calls the same <code>evaluate()</code> function twice, first with the 50 practice questions and then with the 200 comparison questions. Both calls use the same search methods and score each question in the same way. Only the questions differ. The two score tables remain separate, and the main charts use the 200-question table. No training or adjustment happens between the calls. The search times are in milliseconds, or thousandths of a second. They include comparing and sorting passages after preparation.</p>
 </div>
 </div>
 </div>
@@ -9086,7 +9106,7 @@ Also saved the software versions, exact MiniLM version and a fingerprint of the 
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="10.-Enter-a-question-and-inspect-the-matching-passages">10. Enter a question and inspect the matching passages<a class="anchor-link" href="#10.-Enter-a-question-and-inspect-the-matching-passages">¶</a></h2><p>This cell is a small search demonstration. Replace the text between the quotation marks after <code>QUERY</code> with your question, then run the cell. The earlier cells must already have prepared the search methods.</p>
 <p>Each method returns five passages in the order it considers most relevant. <strong>It returns text to read, not a written answer to the question.</strong> Open a passage and look for the fact you asked for. The article title identifies the Wikipedia page that supplied the passage.</p>
-<p>For the supplied Cuba question, the expected answer is the Philippines. If you enter a question from our dataset exactly, the display also tells you which returned passage is the expected one. A new question has no such stored answer label, so you judge the passages yourself.</p>
+<p>For the supplied Cuba question, the expected answer is the Philippines. If you enter a question from our dataset exactly, the display also tells you which returned passage is the expected one. For a new question, the file has no recorded answer paragraph. You judge the returned passages yourself.</p>
 <p>Try a question about a subject outside this collection. The program still returns its five best matches, even if all are poor. We have not set a score below which it should say no answer found. <strong>Being first in the list does not guarantee that a passage answers the question.</strong></p>
 <p>BM25 and MiniLM scores use different scales, so compare the passages and their order rather than their raw score values. The HTML shows a saved search. Changing <code>QUERY</code> requires the running notebook.</p>
 </div>
