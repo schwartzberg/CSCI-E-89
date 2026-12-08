@@ -1,0 +1,13 @@
+# Track the final project and repository guidance only.
+/*
+!/.gitignore
+!/README.md
+!/Final Project/
+/Final Project/*
+!/Final Project/SemanticSearch_SchwartzbergPaul/
+**/__pycache__/
+**/.ipynb_checkpoints/
+**/.venv/
+**/model_cache/
+**/~$*
+**/.env

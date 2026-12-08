@@ -1,0 +1,90 @@
+[
+  {
+    "category": "BM25 only",
+    "id": "572926653f37b3190047807a",
+    "question": "What was the emphasis focuses on?",
+    "gold_doc": 485,
+    "answers": [
+      "vocational subjects"
+    ],
+    "split": "test",
+    "article": "Kenya",
+    "BM25_rank": 4,
+    "BM25_top5": [
+      98,
+      228,
+      279,
+      485,
+      333
+    ],
+    "BM25_ms": 1.1034999624826014,
+    "MiniLM_rank": 292,
+    "MiniLM_top5": [
+      331,
+      323,
+      366,
+      422,
+      437
+    ],
+    "MiniLM_ms": 4.998299991711974
+  },
+  {
+    "category": "MiniLM only",
+    "id": "56e76de800c9c71400d77123",
+    "question": "How many tiers are in the Australian form of learning?",
+    "gold_doc": 208,
+    "answers": [
+      "three"
+    ],
+    "split": "test",
+    "article": "Teacher",
+    "BM25_rank": 384,
+    "BM25_top5": [
+      368,
+      272,
+      13,
+      452,
+      163
+    ],
+    "BM25_ms": 1.7856000340543687,
+    "MiniLM_rank": 1,
+    "MiniLM_top5": [
+      208,
+      179,
+      163,
+      98,
+      485
+    ],
+    "MiniLM_ms": 5.219099984969944
+  },
+  {
+    "category": "Neither",
+    "id": "57263cfcec44d21400f3dc90",
+    "question": "This type of system is known as ",
+    "gold_doc": 122,
+    "answers": [
+      "a plug-n-play system",
+      "plug-n-play"
+    ],
+    "split": "test",
+    "article": "Packet_switching",
+    "BM25_rank": 89,
+    "BM25_top5": [
+      365,
+      167,
+      359,
+      63,
+      178
+    ],
+    "BM25_ms": 1.2256000190973282,
+    "MiniLM_rank": 25,
+    "MiniLM_top5": [
+      359,
+      105,
+      365,
+      166,
+      334
+    ],
+    "MiniLM_ms": 6.557899992913008
+  }
+]
