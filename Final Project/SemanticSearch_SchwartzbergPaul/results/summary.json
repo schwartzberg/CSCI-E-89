@@ -12,9 +12,9 @@
     "development_questions": 50,
     "test_questions": 200,
     "article_count": 48,
-    "selection_rule": "Deduplicate source contexts in file order; exclude every pilot passage; retain paragraphs with <=256 MiniLM tokens and at least one question. Random.sample 500 passages with seed 20261201, then sample 250 distinct gold passages and choose one question per passage. First 50 development, remaining 200 test. No outcome-based filtering. Article titles are display metadata only.",
-    "evaluation_plan": "BM25 k1=1.5 b=0.75; normalized MiniLM cosine. No tuning. Hit@1, Hit@5, MRR@10. CPU warm sequential timing. Article-cluster bootstrap 2000 resamples seed 730 for semantic-minus-BM25 Hit@5.",
-    "license": "SQuAD excerpts CC BY-SA 4.0; attributed to SQuAD authors and source Wikipedia articles.",
+    "selection_rule": "Deduplicate source contexts in file order. Exclude every pilot passage. Retain paragraphs with <=256 MiniLM tokens and at least one question. Random.sample 500 passages with seed 20261201, then sample 250 distinct gold passages and choose one question per passage. First 50 development, remaining 200 test. No outcome-based filtering. Article titles are display metadata only.",
+    "evaluation_plan": "BM25 k1=1.5 b=0.75. Normalized MiniLM cosine. No tuning. Hit@1, Hit@5, MRR@10. CPU warm sequential timing. Article-cluster bootstrap 2000 resamples seed 730 for semantic-minus-BM25 Hit@5.",
+    "license": "SQuAD excerpts CC BY-SA 4.0. Attributed to SQuAD authors and source Wikipedia articles.",
     "benchmark_sha256": "b341a82fb714affeeadf0e72876f7f38afb9b14b2149a7e7e73532bb0d25cd86"
   },
   "test_metrics": {
@@ -23,16 +23,16 @@
       "Hit@1": 0.845,
       "Hit@5": 0.95,
       "MRR@10": 0.8895833333333334,
-      "median_ms": 1.5082000172697008,
-      "p95_ms": 2.3201649717520922
+      "median_ms": 1.9272000063210726,
+      "p95_ms": 3.0744799922103985
     },
     "MiniLM": {
       "questions": 200,
       "Hit@1": 0.81,
       "Hit@5": 0.945,
       "MRR@10": 0.8692083333333332,
-      "median_ms": 6.02055000490509,
-      "p95_ms": 7.57568999833893
+      "median_ms": 8.244399999966845,
+      "p95_ms": 10.609440000553148
     }
   },
   "development_metrics": {
@@ -41,16 +41,16 @@
       "Hit@1": 0.86,
       "Hit@5": 0.92,
       "MRR@10": 0.8798333333333334,
-      "median_ms": 1.3879000034648925,
-      "p95_ms": 2.307585024391301
+      "median_ms": 1.880900003015995,
+      "p95_ms": 3.106770013982895
     },
     "MiniLM": {
       "questions": 50,
       "Hit@1": 0.78,
       "Hit@5": 0.94,
       "MRR@10": 0.8439999999999999,
-      "median_ms": 5.653700034599751,
-      "p95_ms": 7.586785010062158
+      "median_ms": 8.376599987968802,
+      "p95_ms": 10.100789998250548
     }
   },
   "top5_outcomes": {
@@ -76,9 +76,9 @@
     "model": "sentence-transformers/all-MiniLM-L6-v2",
     "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
     "benchmark_sha256": "b341a82fb714affeeadf0e72876f7f38afb9b14b2149a7e7e73532bb0d25cd86",
-    "model_load_seconds": 0.8547882999991998,
-    "bm25_index_seconds": 0.022455600032117218,
-    "embedding_index_seconds": 9.027476399962325,
+    "model_load_seconds": 1.6360558000160381,
+    "bm25_index_seconds": 0.045638399984454736,
+    "embedding_index_seconds": 14.155444600008195,
     "embedding_dimensions": [
       500,
       384

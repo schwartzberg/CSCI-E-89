@@ -1,6 +1,7 @@
 # Track the final project and repository guidance only.
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
 !/Final Project/
 /Final Project/*

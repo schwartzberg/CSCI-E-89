@@ -11,8 +11,8 @@
   "development_questions": 50,
   "test_questions": 200,
   "article_count": 48,
-  "selection_rule": "Deduplicate source contexts in file order; exclude every pilot passage; retain paragraphs with <=256 MiniLM tokens and at least one question. Random.sample 500 passages with seed 20261201, then sample 250 distinct gold passages and choose one question per passage. First 50 development, remaining 200 test. No outcome-based filtering. Article titles are display metadata only.",
-  "evaluation_plan": "BM25 k1=1.5 b=0.75; normalized MiniLM cosine. No tuning. Hit@1, Hit@5, MRR@10. CPU warm sequential timing. Article-cluster bootstrap 2000 resamples seed 730 for semantic-minus-BM25 Hit@5.",
-  "license": "SQuAD excerpts CC BY-SA 4.0; attributed to SQuAD authors and source Wikipedia articles.",
+  "selection_rule": "Deduplicate source contexts in file order. Exclude every pilot passage. Retain paragraphs with <=256 MiniLM tokens and at least one question. Random.sample 500 passages with seed 20261201, then sample 250 distinct gold passages and choose one question per passage. First 50 development, remaining 200 test. No outcome-based filtering. Article titles are display metadata only.",
+  "evaluation_plan": "BM25 k1=1.5 b=0.75. Normalized MiniLM cosine. No tuning. Hit@1, Hit@5, MRR@10. CPU warm sequential timing. Article-cluster bootstrap 2000 resamples seed 730 for semantic-minus-BM25 Hit@5.",
+  "license": "SQuAD excerpts CC BY-SA 4.0. Attributed to SQuAD authors and source Wikipedia articles.",
   "benchmark_sha256": "b341a82fb714affeeadf0e72876f7f38afb9b14b2149a7e7e73532bb0d25cd86"
 }
