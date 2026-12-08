@@ -36,11 +36,12 @@ The package pins primary dependencies. `environment-lock.txt` records all packag
 | Detailed report | [Word report](SemanticSearch_SchwartzbergPaul_report.docx) |
 | Twenty slides with speaker notes | [PowerPoint](SemanticSearch_SchwartzbergPaul.pptx) |
 | Short video plan and script | [Two-minute guide](SemanticSearch_SchwartzbergPaul_2min_Recording_Guide.docx) |
-| Long video plan and script | [Long guide](SemanticSearch_SchwartzbergPaul_15min_Recording_Guide.docx) |
+| Shared opening and full reading script | [15 minute YouTube text](15%20minute%20youtube%20text.docx) |
+| Long video recording plan | [Long guide](SemanticSearch_SchwartzbergPaul_15min_Recording_Guide.docx) |
 | Submission package | [ZIP](SemanticSearch_SchwartzbergPaul_Final.zip) |
 | Requirement review | [Review](REQUIREMENTS_REVIEW.md) |
 
-The Word abstract is also the report's first page. The report and abstract are separate files because the assignment requires separate uploads. The slide cover follows `FinalProject_PPT_Template_e89.pptx`. All 20 slides have white backgrounds. The first three slides support the short video.
+The Word abstract is also the report's first page. The report and abstract are separate files because the assignment requires separate uploads. The slide cover follows `FinalProject_PPT_Template_e89.pptx`. All 20 slides have white backgrounds. Use slides 1 to 3 for the short video. The first four paragraphs of the abstract are the shared opening in `15 minute youtube text.docx`. For the long video, read that opening again, then continue through slides 4 to 20. The Word script is the current reading text. The PowerPoint notes remain supplementary.
 
 ## Supporting files
 
@@ -64,4 +65,4 @@ The score checks for the paragraph identified by SQuAD. Another passage may also
 ## Submission
 Submit the notebook, HTML, one-page abstract, detailed Word report and PowerPoint separately as instructed, plus the project ZIP. Do not include `.venv`, model caches or a full downloaded dataset. The complete submission must stay below 30 MB. The separate abstract is also the first page of the report.
 
-Paul must record/upload the two videos and replace pending URLs in the abstract, report and final slide. The short video must be no longer than two minutes. The longer guide plans 14 minutes and 5 seconds, including the demonstration. Check the actual duration after recording. Both video links remain pending.
+Paul must record/upload the two videos and replace pending URLs in the abstract, report and final slide. The short video must be no longer than two minutes. The full Word script targets 14 to 15 minutes at a steady reading pace, with short pauses. It can be presented entirely from the slides. Check the actual duration after recording. Both video links remain pending.
