@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Notebook</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>SemanticSearch_SchwartzbergPaul</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7653,8 +7653,8 @@ CSCI E-89 Deep Learning, final project topic 4, Fall 2026</p>
 <p>The 50 practice questions and 200 evaluation questions refer to different paragraphs. Those paragraphs can still come from the same Wikipedia article. We selected both groups from SQuAD's public development data. We did not use its hidden official test data.</p>
 <p>We chose short paragraphs so MiniLM can read each one in full. Its limit here is <strong>256 tokens</strong>, including its start and end markers. A token is a word or word part. Longer paragraphs would be cut off, so they were left out.</p>
 <details><summary>Optional detail: how this exact sample was selected</summary>
-<p>The selection script removes duplicate paragraphs and uses a fixed random seed, 20261201. It also excludes passages from an earlier code trial, leaving 1,399 eligible paragraphs. It selects 500 paragraphs, then one SQuAD question from each of 250 of them. The first 50 questions are for practice and the other 200 are for evaluation. The final files already contain everything needed. The earlier trial does not need to be run or kept.</p>
 </details>
+<p>The selection script removes duplicate paragraphs and uses a fixed random seed, 20261201. It also excludes passages from an earlier code trial, leaving 1,399 eligible paragraphs. It selects 500 paragraphs, then one SQuAD question from each of 250 of them. The first 50 questions are for practice and the other 200 are for evaluation. The final files already contain everything needed. The earlier trial does not need to be run or kept.</p>
 </div>
 </div>
 </div>
@@ -8625,16 +8625,6 @@ Also saved the software versions, exact MiniLM version and a fingerprint of the 
         <span class="n">show_evidence</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
         <span class="n">examples</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'category'</span><span class="p">:</span><span class="n">category</span><span class="p">,</span><span class="o">**</span><span class="n">row</span><span class="p">})</span>
 <span class="n">_</span> <span class="o">=</span> <span class="p">(</span><span class="n">RESULTS</span><span class="o">/</span><span class="s1">'examples.json'</span><span class="p">)</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">examples</span><span class="p">,</span><span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">),</span><span class="n">encoding</span><span class="o">=</span><span class="s1">'utf-8'</span><span class="p">)</span>
-<span class="n">audit</span><span class="o">=</span><span class="p">[]</span>
-<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">test_rows</span><span class="p">[:</span><span class="mi">10</span><span class="p">]:</span>
-    <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="n">METHODS</span><span class="p">:</span>
-        <span class="n">i</span><span class="o">=</span><span class="n">row</span><span class="p">[</span><span class="n">method</span><span class="o">+</span><span class="s1">'_top5'</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
-        <span class="n">audit</span><span class="o">.</span><span class="n">append</span><span class="p">({</span><span class="s1">'question_id'</span><span class="p">:</span><span class="n">row</span><span class="p">[</span><span class="s1">'id'</span><span class="p">],</span><span class="s1">'question'</span><span class="p">:</span><span class="n">row</span><span class="p">[</span><span class="s1">'question'</span><span class="p">],</span><span class="s1">'method'</span><span class="p">:</span><span class="n">method</span><span class="p">,</span>
-                      <span class="s1">'top_passage'</span><span class="p">:</span><span class="n">documents</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="s1">'text'</span><span class="p">],</span><span class="s1">'known_source_rank'</span><span class="p">:</span><span class="n">row</span><span class="p">[</span><span class="n">method</span><span class="o">+</span><span class="s1">'_rank'</span><span class="p">],</span>
-                      <span class="s1">'answers_question_yes_no_unclear'</span><span class="p">:</span><span class="s1">''</span><span class="p">,</span><span class="s1">'reviewer_notes'</span><span class="p">:</span><span class="s1">''</span><span class="p">})</span>
-<span class="n">audit_path</span><span class="o">=</span><span class="n">RESULTS</span><span class="o">/</span><span class="s1">'human_review_template.csv'</span>
-<span class="k">if</span> <span class="ow">not</span> <span class="n">audit_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">(</span><span class="n">audit</span><span class="p">)</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">audit_path</span><span class="p">,</span><span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s1">'A blank worksheet for later human review is in results/human_review_template.csv. No human ratings are claimed.'</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -9094,13 +9084,6 @@ Also saved the software versions, exact MiniLM version and a fingerprint of the 
 </table><p><b>First returned paragraph, from Immune_system:</b></p><p>The success of any pathogen depends on its ability to elude host immune responses. Therefore, pathogens evolved several methods that allow them to successfully infect a host, while evading detection or destruction by the immune system. Bacteria often overcome physical barriers by secreting enzymes that digest the barrier, for example, by using a type II secretion system. Alternatively, using a type III secretion system, they may insert a hollow tube into the host cell, providing a direct route for proteins to move from the pathogen to the host. These proteins are often used to shut down host defenses.</p></details>
 </div>
 </div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>A blank worksheet for later human review is in results/human_review_template.csv. No human ratings are claimed.
-</pre>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -9368,7 +9351,7 @@ Also saved the software versions, exact MiniLM version and a fingerprint of the 
 <h2 id="11.-What-we-learned-and-what-remains-uncertain">11. What we learned and what remains uncertain<a class="anchor-link" href="#11.-What-we-learned-and-what-remains-uncertain">¶</a></h2><p>MiniLM can find useful passages through related wording. BM25 still found slightly more expected passages overall and searched faster in this run. Both methods deserve a test on the task we actually want to solve.</p>
 <p>The results have limits:</p>
 <ul>
-<li>The score checks one expected paragraph. A different paragraph might also answer correctly. The blank review worksheet allows a person to check such alternatives later.</li>
+<li>The score checks one expected paragraph. A different paragraph might also answer correctly.</li>
 <li>Some questions need information from their article that is missing from the question itself. We retain their original wording and include them in the results.</li>
 <li>The sample has only 500 short passages. Results may differ for long documents or other subjects.</li>
 <li>Public text may overlap MiniLM's earlier training material. We cannot assume the model has never encountered it.</li>

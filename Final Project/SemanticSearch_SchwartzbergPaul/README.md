@@ -24,7 +24,7 @@ To export an updated HTML after saving the notebook:
 .\.venv\Scripts\python.exe -m nbconvert --to html --embed-images SemanticSearch_SchwartzbergPaul.ipynb
 ```
 
-The package pins primary dependencies. `environment-lock.txt` records all packages from the tested Windows environment. Other operating systems may require different platform packages. The exact model version and a data fingerprint appear in `data/manifest.json`. These details identify what was used and help detect changes. They are not speed scores. If an open kernel still reports IProgress not found after installing the requirements, restart it. The requirements include the missing `ipywidgets` component.
+The package pins primary dependencies. Other operating systems may require different platform packages. The exact model version and a data fingerprint appear in `data/manifest.json`. These details identify what was used and help detect changes. They are not speed scores. If an open kernel still reports IProgress not found after installing the requirements, restart it. The requirements include the missing `ipywidgets` component.
 
 ## Main artifacts
 
@@ -35,13 +35,8 @@ The package pins primary dependencies. `environment-lock.txt` records all packag
 | One-page abstract | [Word abstract](SemanticSearch_SchwartzbergPaul.docx) |
 | Detailed report | [Word report](SemanticSearch_SchwartzbergPaul_report.docx) |
 | Twenty visual slides with animations and speaker notes | [PowerPoint](SemanticSearch_SchwartzbergPaul.pptx) |
-| Short video plan and script | [Two-minute guide](SemanticSearch_SchwartzbergPaul_2min_Recording_Guide.docx) |
-| Shared opening and full reading script | [15 minute YouTube text](15%20minute%20youtube%20text.docx) |
-| Long video recording plan | [Long guide](SemanticSearch_SchwartzbergPaul_15min_Recording_Guide.docx) |
-| Submission package | [ZIP](SemanticSearch_SchwartzbergPaul_Final.zip) |
-| Requirement review | [Review](REQUIREMENTS_REVIEW.md) |
 
-The Word abstract is also the report's first page. The report and abstract are separate files because the assignment requires separate uploads. The slide cover follows `FinalProject_PPT_Template_e89.pptx`. All 20 slides have white backgrounds. Use slides 1 to 3 for the short video. The first four paragraphs of the abstract are the shared opening in `15 minute youtube text.docx`. For the long video, read that opening again, then continue through slides 4 to 20. The Word script is the current reading text. The PowerPoint notes contain the same narration, with timing cues and report references.
+The Word abstract is also the report's first page. The report and abstract are separate files because the assignment requires separate uploads. The slide cover follows `FinalProject_PPT_Template_e89.pptx`. All 20 slides have white backgrounds. Use slides 1 to 3 for the short video. The first four paragraphs of the abstract are the shared opening in `15 minute youtube text.docx`. For the long video, read that opening again, then continue through slides 4 to 20. The Word script is the current reading text. It is kept separately from the submission ZIP. The PowerPoint notes contain the same narration, with timing cues and report references.
 
 Use PowerPoint Slide Show for recording. Ten slides have one click reveal each. The script marks exactly where to click and what will appear. Do not read these cues aloud. The web preview shows the completed visuals without these animations. At 120 words per minute, the full script and planned pauses take about 14:41. Rehearse once to check your own pace.
 
@@ -52,9 +47,7 @@ Use PowerPoint Slide Show for recording. Ten slides have one click reveal each. 
 - `data/benchmark.json`: the 500 paragraphs and 250 questions. Each question includes its expected answer and the paragraph number containing it. For every question, both methods search the 500 paragraphs. The program then checks where the recorded answer paragraph appears. The 50 practice questions and 200 comparison questions follow these steps. The practice scores are shown separately. Only the 200-question scores appear in the main charts. Neither run trains or changes the search methods.
 - `data/manifest.json`: selection procedure and predeclared comparison.
 - `data/pilot_excluded_sha256.json`: fingerprints used to check the original sample selection. The earlier trial and its folders are not needed to run the notebook.
-- `prepare_dataset.py`: optional reconstruction from the public source. Normal notebook runs use the included frozen sample.
 - `results/`: metrics, query-level ranks, examples and environment details.
-- `results/human_review_template.csv`: blank worksheet for manual inspection. It is not evidence that a human review has occurred.
 - `visualizations/`: notebook charts and four pictures of saved demonstration outputs.
 
 ## Interpretation
