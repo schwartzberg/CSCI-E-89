@@ -9,3 +9,4 @@ nbconvert==7.16.6
 nbclient==0.10.2
 ipykernel==6.29.5
 notebook==7.3.2
+ipywidgets==8.1.9

@@ -20,8 +20,8 @@ This review follows `FinalProject_Requirements_e89.docx`, the supplied slide tem
 | Standard cover | The supplied PowerPoint template provides the cover layout, crest, course details and typography. |
 | Methods, demonstration and pros and cons | The deck includes both methods, an editable process diagram, three charts, two notebook snapshots, the live demonstration plan and limitations. |
 | Speaker support | All slides have speaker notes. Two separate Word guides give scripts, timings and report section references. |
-| Short video | Pending. The 183-word script uses slides 1 to 3. Check that the final video is no longer than 2:00. |
-| Long video | Pending. The plan covers all 20 slides and a brief demonstration in about 13:50. Check the recorded duration. |
+| Short video | Pending. The 185-word script uses slides 1 to 3. Check that the final video is no longer than 2:00. |
+| Long video | Pending. The plan covers all 20 slides and a brief demonstration in about 14:05. Check the recorded duration. |
 | Video URLs in required places | Pending entries appear in the abstract, report and final slide. Replace them with the actual URLs after upload. |
 | Submission ZIP | `SemanticSearch_SchwartzbergPaul_Final.zip` contains the project files and stays below 30 MB. It excludes environments and model caches. |
 | Separate uploads | Upload the notebook, HTML, abstract, report and PowerPoint separately, as well as the ZIP. |
@@ -32,6 +32,6 @@ The saved results reproduce the reported scores. BM25 finds the expected paragra
 
 MiniLM represents text as lists of numbers called embeddings. The project uses the model as supplied, without further training. It finds passages for a person to read. A later RAG system could give those passages to an AI model to help write an answer. The current project does not generate answers.
 
-The abstract, report, slides, recording guides and notebook explanations now define the main terms before using them. The notebook code and saved outputs are unchanged by this wording review. The report retains the complete installation steps and explains the statistical check in section 7. The abstract matches the report's first page.
+The abstract, report, slides, recording guides and notebook explanations now define the main terms before using them. The notebook display now separates answer text, paragraph numbers, article titles and positions in the results. All ten code cells ran again. The search scores were unchanged, and the new measured times are used in the report, charts and slides. The progress-bar dependency is included and the warning was absent from the fresh run. The report retains the complete installation steps and explains the statistical check in section 7. The abstract matches the report's first page.
 
 The optional manual review worksheet remains blank. No human rating or video URL has been invented. Original dataset questions and passages retain their source wording. The authored explanations, notes and documents have been checked for semicolons and em dashes.

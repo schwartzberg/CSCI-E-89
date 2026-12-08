@@ -104,4 +104,4 @@ def provenance(engine,root):
             'benchmark_sha256':hashlib.sha256((Path(root)/'data/benchmark.json').read_bytes()).hexdigest(),
             'model_load_seconds':engine.load_seconds,'bm25_index_seconds':engine.bm25_seconds,'embedding_index_seconds':engine.embedding_seconds,
             'embedding_dimensions':list(engine.embeddings.shape),
-            'versions':{p:importlib.metadata.version(p) for p in ['torch','sentence-transformers','transformers','numpy','rank-bm25','matplotlib','pandas','nbformat','nbconvert','nbclient','ipykernel']}}
+            'versions':{p:importlib.metadata.version(p) for p in ['torch','sentence-transformers','transformers','numpy','rank-bm25','matplotlib','pandas','nbformat','nbconvert','nbclient','ipykernel','ipywidgets']}}

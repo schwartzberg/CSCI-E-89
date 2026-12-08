@@ -17,14 +17,14 @@ py -3.12 -m venv .venv
 
 Choose the Semantic Search E89 kernel and Run All. Expect the first run to download a pretrained model, then build the indexes. CPU is sufficient. The code requests four PyTorch threads and does not train or fine-tune weights. The frozen 500-passage sample is included, so there is no dataset download during the normal run. A model download needs internet on the first run. Dependencies and model downloads are much larger than the small submission archive.
 
-To try a query, change `QUERY` in section 10 and run that cell after the earlier cells. Read the retrieved passages. A high score does not prove an answer exists in this corpus.
+To try a query, change `QUERY` in section 10 and run that cell after the earlier cells. Read the retrieved passages. Each method returns five matching paragraphs. Open them to check for the fact you asked for. The program can return poor matches when the collection has no answer.
 
 To export an updated HTML after saving the notebook:
 ```powershell
 .\.venv\Scripts\python.exe -m nbconvert --to html --embed-images SemanticSearch_SchwartzbergPaul.ipynb
 ```
 
-The package pins primary dependencies. `environment-lock.txt` records all packages from the tested Windows environment. Other operating systems may require different platform packages. The exact model revision and dataset hash appear in `data/manifest.json`.
+The package pins primary dependencies. `environment-lock.txt` records all packages from the tested Windows environment. Other operating systems may require different platform packages. The exact model version and a data fingerprint appear in `data/manifest.json`. These details identify what was used and help detect changes. They are not speed scores. If an open kernel still reports IProgress not found after installing the requirements, restart it. The requirements include the missing `ipywidgets` component.
 
 ## Main artifacts
 
@@ -46,9 +46,9 @@ The Word abstract is also the report's first page. The report and abstract are s
 
 - Notebook and matching HTML: tutorial, executed comparisons and search demo.
 - `search_core.py`: retrieval, ranking, evaluation and reproducibility functions.
-- `data/benchmark.json`: all 500 passages and 250 project questions, split into 50 development and 200 evaluation questions.
+- `data/benchmark.json`: the 500 paragraphs and 250 questions. Each question includes its expected answer and the paragraph number containing it. Fifty questions are for practice and 200 are for evaluation.
 - `data/manifest.json`: selection procedure and predeclared comparison.
-- `data/pilot_excluded_sha256.json`: hashes of the 500 pilot passages excluded from this project sample.
+- `data/pilot_excluded_sha256.json`: fingerprints used to check the original sample selection. The earlier trial and its folders are not needed to run the notebook.
 - `prepare_dataset.py`: optional reconstruction from the public source. Normal notebook runs use the included frozen sample.
 - `results/`: metrics, query-level ranks, examples and environment details.
 - `results/human_review_template.csv`: blank worksheet for manual inspection. It is not evidence that a human review has occurred.
@@ -57,11 +57,11 @@ The Word abstract is also the report's first page. The report and abstract are s
 ## Interpretation
 BM25 found the expected paragraph in the first five results for 190 of 200 questions. MiniLM did so for 189. Both succeeded on 183 questions, with 7 extra successes for BM25 and 6 for MiniLM. The totals are close, but their individual successes differ.
 
-MiniLM turns each text into a list of numbers called an embedding, then compares the lists to find related meaning. The model is used without further training. Both methods return passages for a reader to inspect.
+MiniLM turns each question and paragraph into an embedding, a compact numerical summary of meaning. It compares these summaries to find related text. The model is used without further training. Both methods return passages for a reader to inspect.
 
 The score checks for the paragraph identified by SQuAD. Another passage may also answer correctly but receive no credit. Short passages, unclear questions, shared article topics and possible overlap with MiniLM's earlier training limit broader conclusions. No search settings were chosen to improve the evaluation score.
 
 ## Submission
 Submit the notebook, HTML, one-page abstract, detailed Word report and PowerPoint separately as instructed, plus the project ZIP. Do not include `.venv`, model caches or a full downloaded dataset. The complete submission must stay below 30 MB. The separate abstract is also the first page of the report.
 
-Paul must record/upload the two videos and replace pending URLs in the abstract, report and final slide. The short video must be no longer than two minutes. The longer guide plans 13 minutes and 50 seconds, including the demonstration. Check the actual duration after recording. Both video links remain pending.
+Paul must record/upload the two videos and replace pending URLs in the abstract, report and final slide. The short video must be no longer than two minutes. The longer guide plans 14 minutes and 5 seconds, including the demonstration. Check the actual duration after recording. Both video links remain pending.

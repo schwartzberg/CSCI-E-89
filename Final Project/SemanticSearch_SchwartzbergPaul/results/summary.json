@@ -23,16 +23,16 @@
       "Hit@1": 0.845,
       "Hit@5": 0.95,
       "MRR@10": 0.8895833333333334,
-      "median_ms": 1.9272000063210726,
-      "p95_ms": 3.0744799922103985
+      "median_ms": 1.3266499881865457,
+      "p95_ms": 2.0995300015783864
     },
     "MiniLM": {
       "questions": 200,
       "Hit@1": 0.81,
       "Hit@5": 0.945,
       "MRR@10": 0.8692083333333332,
-      "median_ms": 8.244399999966845,
-      "p95_ms": 10.609440000553148
+      "median_ms": 4.817699998966418,
+      "p95_ms": 6.150315002014393
     }
   },
   "development_metrics": {
@@ -41,16 +41,16 @@
       "Hit@1": 0.86,
       "Hit@5": 0.92,
       "MRR@10": 0.8798333333333334,
-      "median_ms": 1.880900003015995,
-      "p95_ms": 3.106770013982895
+      "median_ms": 1.2446000037016347,
+      "p95_ms": 2.2075550077715884
     },
     "MiniLM": {
       "questions": 50,
       "Hit@1": 0.78,
       "Hit@5": 0.94,
       "MRR@10": 0.8439999999999999,
-      "median_ms": 8.376599987968802,
-      "p95_ms": 10.100789998250548
+      "median_ms": 5.012950001400895,
+      "p95_ms": 6.489425008476245
     }
   },
   "top5_outcomes": {
@@ -76,9 +76,9 @@
     "model": "sentence-transformers/all-MiniLM-L6-v2",
     "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
     "benchmark_sha256": "b341a82fb714affeeadf0e72876f7f38afb9b14b2149a7e7e73532bb0d25cd86",
-    "model_load_seconds": 1.6360558000160381,
-    "bm25_index_seconds": 0.045638399984454736,
-    "embedding_index_seconds": 14.155444600008195,
+    "model_load_seconds": 0.2220804000098724,
+    "bm25_index_seconds": 0.02114570001140237,
+    "embedding_index_seconds": 8.820790100027807,
     "embedding_dimensions": [
       500,
       384
@@ -94,7 +94,8 @@
       "nbformat": "5.10.4",
       "nbconvert": "7.16.6",
       "nbclient": "0.10.2",
-      "ipykernel": "6.29.5"
+      "ipykernel": "6.29.5",
+      "ipywidgets": "8.1.9"
     }
   }
 }
