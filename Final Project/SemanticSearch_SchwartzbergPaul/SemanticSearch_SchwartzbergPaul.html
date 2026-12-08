@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>SemanticSearch_SchwartzbergPaul</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Notebook</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7541,7 +7541,7 @@ CSCI E-89 Deep Learning, final project topic 4, Fall 2026</p>
 <li><strong><code>search_core.py</code></strong> contains the Python functions that run BM25, run MiniLM and calculate the search scores.</li>
 <li><strong><code>data/benchmark.json</code></strong> contains our 500 Wikipedia paragraphs and 250 questions, together with the expected answer and paragraph for each question. Section 2 shows how they are connected.</li>
 </ul>
-<p>The <strong>CPU</strong> is the computer's main processor. <strong>PyTorch</strong> runs MiniLM. <strong>Sentence Transformers</strong> supplies the tools that load MiniLM and create embeddings. No paid AI service or API key is needed.</p>
+<p><strong>PyTorch</strong> runs MiniLM. <strong>Sentence Transformers</strong> supplies the tools that load MiniLM and create embeddings.</p>
 <p>The first run downloads the model if it is missing. Later runs use the saved copy on the computer. This download happens before the searches are timed.</p>
 <p><strong>About the IProgress warning:</strong> it concerns a missing notebook progress-bar component, not search accuracy. <code>ipywidgets</code> is now included in the project requirements. If an already open kernel still shows the old warning, restart it and run the cells again. <a href="https://ipywidgets.readthedocs.io/en/stable/user_install.html">Jupyter installation guidance</a>.</p>
 </div>
@@ -7619,7 +7619,7 @@ CSCI E-89 Deep Learning, final project topic 4, Fall 2026</p>
 </tr>
 </tbody>
 </table>
-<p><strong>Both groups use exactly the same search and scoring code.</strong> Each question searches all 500 paragraphs. The practice run does not train or change either method. Its scores appear separately and do not count towards the main comparison. Each question has its answer paragraph somewhere in the collection.</p>
+<p>For each question, both methods search all 500 paragraphs. The program then checks where the recorded answer paragraph appears. The 50 practice questions and 200 comparison questions follow these steps. The practice run does not train or change either method. Its scores appear separately and do not count towards the main comparison. Each question has its answer paragraph somewhere in the collection.</p>
 <h3 id="The-Cuba-question-in-the-JSON-file">The Cuba question in the JSON file<a class="anchor-link" href="#The-Cuba-question-in-the-JSON-file">¶</a></h3><p>The file has two lists: <code>documents</code> holds the paragraphs and <code>queries</code> holds the questions. For the Cuba question:</p>
 <table>
 <thead>
@@ -7653,8 +7653,8 @@ CSCI E-89 Deep Learning, final project topic 4, Fall 2026</p>
 <p>The 50 practice questions and 200 evaluation questions refer to different paragraphs. Those paragraphs can still come from the same Wikipedia article. We selected both groups from SQuAD's public development data. We did not use its hidden official test data.</p>
 <p>We chose short paragraphs so MiniLM can read each one in full. Its limit here is <strong>256 tokens</strong>, including its start and end markers. A token is a word or word part. Longer paragraphs would be cut off, so they were left out.</p>
 <details><summary>Optional detail: how this exact sample was selected</summary>
-</details>
 <p>The selection script removes duplicate paragraphs and uses a fixed random seed, 20261201. It also excludes passages from an earlier code trial, leaving 1,399 eligible paragraphs. It selects 500 paragraphs, then one SQuAD question from each of 250 of them. The first 50 questions are for practice and the other 200 are for evaluation. The final files already contain everything needed. The earlier trial does not need to be run or kept.</p>
+</details>
 </div>
 </div>
 </div>
@@ -8048,16 +8048,22 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 .output_html .vi { color: #19177C } /* Name.Variable.Instance */
 .output_html .vm { color: #19177C } /* Name.Variable.Magic */
 .output_html .il { color: #666 } /* Literal.Number.Integer.Long */</style><div class="highlight"><pre><span></span>    <span class="k">def</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span><span class="n">query</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Search all paragraphs with one question using both methods.</span>
+<span class="sd">        For each method, return scores, paragraph numbers in ranked order,</span>
+<span class="sd">        and elapsed milliseconds. No expected answer is used here."""</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="nb">str</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">query</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span> <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Enter a nonempty question.'</span><span class="p">)</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="n">truncation</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span><span class="o">&gt;</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">max_seq_length</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">'Query exceeds the model token limit. Shorten it.'</span><span class="p">)</span>
         <span class="n">t</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+        <span class="c1"># BM25 scores word matches and sorts all paragraphs.</span>
         <span class="n">b</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">bm25</span><span class="o">.</span><span class="n">get_scores</span><span class="p">(</span><span class="n">tokenize</span><span class="p">(</span><span class="n">query</span><span class="p">))</span>
         <span class="n">br</span><span class="o">=</span><span class="n">ranked</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
         <span class="n">bm25_ms</span><span class="o">=</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="o">-</span><span class="n">t</span><span class="p">)</span><span class="o">*</span><span class="mi">1000</span>
         <span class="n">t</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
         <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
+            <span class="c1"># Create the question embedding using the same model as the paragraphs.</span>
             <span class="n">q</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="n">normalize_embeddings</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">convert_to_tensor</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span><span class="n">show_progress_bar</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+            <span class="c1"># Compare the question with every stored paragraph embedding.</span>
             <span class="n">s</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">mv</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">embeddings</span><span class="p">,</span><span class="n">q</span><span class="p">)</span><span class="o">.</span><span class="n">cpu</span><span class="p">()</span><span class="o">.</span><span class="n">numpy</span><span class="p">()</span>
         <span class="n">sr</span><span class="o">=</span><span class="n">ranked</span><span class="p">(</span><span class="n">s</span><span class="p">)</span>
         <span class="n">semantic_ms</span><span class="o">=</span><span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="o">-</span><span class="n">t</span><span class="p">)</span><span class="o">*</span><span class="mi">1000</span>
@@ -9370,7 +9376,7 @@ Also saved the software versions, exact MiniLM version and a fingerprint of the 
 <li>The 50 development questions and 200 evaluation questions use different paragraphs, but can share articles. No settings were chosen to improve these scores.</li>
 <li>These times apply to one computer and a small collection. They do not predict the speed of searching millions of passages.</li>
 </ul>
-<p><strong>Connection to RAG:</strong> RAG means retrieval-augmented generation. It searches for source text and gives that text to an AI model to help write an answer. This project performs the search step. Generating and checking an answer would be a separate project.</p>
+<p><strong>Connection to RAG:</strong> RAG means retrieval-augmented generation. Its search step can use BM25, MiniLM or another method to find passages. A separate language model then uses those passages and the question to write an answer. RAG does not require MiniLM. This project tests the search step. It does not generate answers.</p>
 <h2 id="Sources-and-attribution">Sources and attribution<a class="anchor-link" href="#Sources-and-attribution">¶</a></h2><ol>
 <li>Rajpurkar et al. (2016), SQuAD: <a href="https://rajpurkar.github.io/SQuAD-explorer/">https://rajpurkar.github.io/SQuAD-explorer/</a> . Data: <a href="https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json">https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json</a> . Excerpts distributed under CC BY-SA 4.0: <a href="https://creativecommons.org/licenses/by-sa/4.0/">https://creativecommons.org/licenses/by-sa/4.0/</a> . Original Wikipedia article titles are retained.</li>
 <li>Sentence Transformers MiniLM model card: <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2</a> . Apache-2.0. The exact revision is in <code>data/manifest.json</code>.</li>
