@@ -55,7 +55,11 @@ The Word abstract is also the report's first page. The report and abstract are s
 - `visualizations/`: notebook charts and two snapshots of saved demonstration outputs.
 
 ## Interpretation
-This experiment measures recovery of the known source paragraph, not every possibly relevant passage and not generated-answer correctness. No reference answers or article titles enter the retrievers. Short-paragraph selection, ambiguous questions, shared articles and possible pretrained-data overlap limit generalization. No hyperparameters are tuned on project test results.
+BM25 found the expected paragraph in the first five results for 190 of 200 questions. MiniLM did so for 189. Both succeeded on 183 questions, with 7 extra successes for BM25 and 6 for MiniLM. The totals are close, but their individual successes differ.
+
+MiniLM turns each text into a list of numbers called an embedding, then compares the lists to find related meaning. The model is used without further training. Both methods return passages for a reader to inspect.
+
+The score checks for the paragraph identified by SQuAD. Another passage may also answer correctly but receive no credit. Short passages, unclear questions, shared article topics and possible overlap with MiniLM's earlier training limit broader conclusions. No search settings were chosen to improve the evaluation score.
 
 ## Submission
 Submit the notebook, HTML, one-page abstract, detailed Word report and PowerPoint separately as instructed, plus the project ZIP. Do not include `.venv`, model caches or a full downloaded dataset. The complete submission must stay below 30 MB. The separate abstract is also the first page of the report.

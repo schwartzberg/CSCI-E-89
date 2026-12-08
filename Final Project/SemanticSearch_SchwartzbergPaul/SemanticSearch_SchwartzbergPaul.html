@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Notebook</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>SemanticSearch_SchwartzbergPaul</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7519,10 +7519,10 @@ a.anchor-link {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h1 id="Semantic-Search-with-Embeddings">Semantic Search with Embeddings<a class="anchor-link" href="#Semantic-Search-with-Embeddings">¶</a></h1><p><strong>Paul Schwartzberg</strong><br/>
 CSCI E-89 Deep Learning, final project topic 4, Fall 2026</p>
-<h2 id="Finding-an-answer-passage-with-keywords-and-meaning">Finding an answer passage with keywords and meaning<a class="anchor-link" href="#Finding-an-answer-passage-with-keywords-and-meaning">¶</a></h2><p>This tutorial builds a small search engine and asks: <strong>when does a pretrained embedding model find the known answer passage more effectively than keyword search?</strong></p>
-<p>We compare BM25 with MiniLM embeddings on the same 500 Wikipedia passages. The notebook contains executed outputs, figures and a live search function. It returns passages for the reader to inspect. It uses a pretrained model with fixed weights.</p>
-<p>The original November pilot established feasibility. Every passage from that pilot is excluded here. The final sample and evaluation rules were saved before measuring results. These are project evaluation questions drawn from SQuAD's public development set, <strong>not the official hidden SQuAD test set</strong>.</p>
-<p><strong>How to read:</strong> run cells from top to bottom. For a quick demonstration, read the result charts and the final search example. The HTML copy preserves results without requiring Python.</p>
+<h2 id="Find-a-passage-that-answers-a-question">Find a passage that answers a question<a class="anchor-link" href="#Find-a-passage-that-answers-a-question">¶</a></h2><p>This project compares two ways to search the same 500 Wikipedia passages. <strong>BM25 matches words. MiniLM uses a trained neural model to compare meaning.</strong> Each method returns passages for the reader to inspect.</p>
+<p>The main question is whether MiniLM finds useful passages that keyword search misses. We check both methods against 200 questions with known answer passages. We also measure search time and read examples where the methods differ.</p>
+<p>MiniLM represents each text as a list of numbers called an <strong>embedding</strong>. This is still text search. The numbers are an internal way to compare meaning. The model is used as supplied, without further training.</p>
+<p><strong>How to read:</strong> start with the explanations, then read the saved outputs beneath each code cell. To repeat the experiment, run the cells from top to bottom. The HTML copy shows the completed run without requiring Python.</p>
 </div>
 </div>
 </div>
@@ -7533,8 +7533,9 @@ CSCI E-89 Deep Learning, final project topic 4, Fall 2026</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="1.-Setup-and-reproducibility">1. Setup and reproducibility<a class="anchor-link" href="#1.-Setup-and-reproducibility">¶</a></h2><p>Open this notebook from the extracted project folder, which must contain <code>search_core.py</code> and <code>data/benchmark.json</code>. Installation instructions and pinned packages are in <code>README.md</code> and <code>requirements.txt</code>. Use the <code>Semantic Search E89</code> kernel after installation.</p>
-<p>The first model load may download pretrained weights from Hugging Face. Later runs use its cache. The code runs on CPU with four PyTorch threads. No API key or paid service is needed. Do not include your Python environment or downloaded weights in the submission ZIP.</p>
+<h2 id="1.-Setup-and-reproducibility">1. Setup and reproducibility<a class="anchor-link" href="#1.-Setup-and-reproducibility">¶</a></h2><p>Open this notebook from the extracted project folder. It must contain <code>search_core.py</code> and <code>data/benchmark.json</code>. Report section 5 and <code>README.md</code> give the installation steps. Choose the <code>Semantic Search E89</code> kernel, the Python environment that runs the notebook.</p>
+<p><strong>CPU</strong> means the computer's main processor. <strong>PyTorch</strong> is the software used to run MiniLM on that processor. <strong>Sentence Transformers</strong> supplies the tools that load MiniLM and create embeddings. The program uses four PyTorch threads.</p>
+<p>The first run may download the model files. Later runs reuse the stored copy, called a cache. No API key or paid AI service is needed. Keep the Python environment and downloaded model files out of the submission ZIP.</p>
 </div>
 </div>
 </div>
@@ -7597,9 +7598,10 @@ CSCI E-89 Deep Learning, final project topic 4, Fall 2026</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="2.-Data-and-labels">2. Data and labels<a class="anchor-link" href="#2.-Data-and-labels">¶</a></h2><p>SQuAD v1.1 supplies a question, its source Wikipedia paragraph and reference answer spans. We use the paragraph's identity as the retrieval label. An answer span is used only to inspect results, never as search input.</p>
-<p>The sample uses random seed 20261201. We exclude all 500 pilot paragraphs and retain complete paragraphs of at most 256 model tokens. We then sample 500 paragraphs and choose one question from each of 250 distinct paragraphs. The first 50 questions form the development and demonstration set. The remaining 200 form the evaluation set. Every query searches all 500 paragraphs, including its known source and 499 other candidates. The retrievers see only paragraph text, never article titles, question labels or reference answers.</p>
-<p>We keep original questions, including ambiguous ones, rather than remove difficult examples after seeing results. Questions and passages can share articles, so this is not an unseen-article test. The shorter-paragraph filter also limits what the results represent.</p>
+<h2 id="2.-Data-and-expected-answers">2. Data and expected answers<a class="anchor-link" href="#2.-Data-and-expected-answers">¶</a></h2><p><strong>SQuAD</strong> means Stanford Question Answering Dataset. Version 1.1 supplies Wikipedia passages, questions about them and the answer text inside each passage. We use its expected paragraph to check each search result. The search methods never receive this answer information.</p>
+<p>The project contains <strong>500 passages</strong> and <strong>250 questions</strong>. Of these questions, <strong>50</strong> check the program and provide demonstrations. The other <strong>200</strong> measure performance. Every question searches all 500 passages, including the expected paragraph and 499 other candidates.</p>
+<p>The selection uses random seed 20261201 so that it can be repeated. It excludes duplicate text, passages from the earlier feasibility trial and passages longer than 256 model tokens, including special tokens. A token is a word or part of a word. The script selects 500 eligible passages and one question from each of 250 distinct passages, then assigns 50 questions to development and 200 to evaluation.</p>
+<p>Both methods see only the question and paragraph text. Article titles, expected paragraph numbers and answer text are used afterwards to display and check the results. Original questions are retained, including unclear ones. The two question sets use different paragraphs but may share articles. These are project subsets of SQuAD's public development file, not its official hidden test set.</p>
 </div>
 </div>
 </div>
@@ -7709,9 +7711,10 @@ CSCI E-89 Deep Learning, final project topic 4, Fall 2026</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="3.-What-an-embedding-means">3. What an embedding means<a class="anchor-link" href="#3.-What-an-embedding-means">¶</a></h2><p>MiniLM is a pretrained Transformer neural network running through PyTorch. It converts each paragraph into <strong>384 numbers</strong> and converts the question into 384 numbers in the same vector space. These numbers describe learned text features. They are not probabilities and individual dimensions do not have simple labels.</p>
-<p>The network uses contextual token representations, pooling and normalization. Similarity is a dot product between unit-length vectors, equivalent to cosine similarity. A higher similarity ranks a passage earlier. The passage may still lack the answer.</p>
-<p>This project reuses learned weights without updating them. That is pretrained-model inference, not fine-tuning. All passages fit the model's configured 256-token limit, so there is no silent passage truncation.</p>
+<h2 id="3.-What-an-embedding-means">3. What an embedding means<a class="anchor-link" href="#3.-What-an-embedding-means">¶</a></h2><p>MiniLM turns each passage into a list of <strong>384 numbers</strong>. It makes another list of 384 numbers for the question. These lists are embeddings. They let the program compare meaning even when the texts use different words, such as learning and education. An individual number is not a probability or a named idea.</p>
+<p>MiniLM is a Transformer, a type of neural network that uses surrounding words to interpret a token. It combines the token representations into one list for the whole text. This step is called pooling. The program then rescales the list to a standard length, called normalization.</p>
+<p>The program compares the question's list with each passage's list using <strong>cosine similarity</strong>. For these normalized lists, it multiplies corresponding values and adds the products. A higher score puts the passage earlier in the results. A related passage may still lack the answer.</p>
+<p>MiniLM's learned weights stay unchanged. The program is using a trained model, not training it. Every selected passage fits the model's 256-token limit, so no part of a passage is cut off.</p>
 </div>
 </div>
 </div>
@@ -7789,19 +7792,19 @@ Model device: cpu
 </tr>
 <tr>
 <td><code>gold_doc</code></td>
-<td>The index of the known source paragraph, used only for evaluation</td>
+<td>The number identifying the expected paragraph, used only to check results</td>
 </tr>
 <tr>
 <td><code>tokens</code></td>
-<td>The smaller pieces of text read by the model</td>
+<td>Words or word parts read by the model</td>
 </tr>
 <tr>
 <td><code>embeddings</code></td>
-<td>A table with 500 rows and 384 numbers per row</td>
+<td>The 500 lists of 384 numbers that represent the passages</td>
 </tr>
 <tr>
 <td><code>scores</code></td>
-<td>A number for each paragraph before sorting</td>
+<td>One score for each paragraph before sorting</td>
 </tr>
 <tr>
 <td><code>rank</code></td>
@@ -7809,7 +7812,7 @@ Model device: cpu
 </tr>
 </tbody>
 </table>
-<p>Indexing happens once: each paragraph becomes a vector. At search time only the new question needs to become a vector. The paragraph vectors are reused. They are not adjusted when a question is searched.</p>
+<p>The passage embeddings are computed once and stored. A new search only needs to create the question's embedding. Searching does not change MiniLM or the stored passage embeddings.</p>
 </div>
 </div>
 </div>
@@ -7820,8 +7823,8 @@ Model device: cpu
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="4.-Keyword-baseline-and-semantic-ranking">4. Keyword baseline and semantic ranking<a class="anchor-link" href="#4.-Keyword-baseline-and-semantic-ranking">¶</a></h2><p><strong>BM25</strong> rewards matching query words, gives rarer terms more influence, and adjusts for paragraph length. Here we lowercase and split into word tokens. We keep stopwords and use fixed settings <code>k1=1.5</code>, <code>b=0.75</code>. BM25 requires no neural network.</p>
-<p><strong>MiniLM</strong> encodes the query and ranks paragraphs by cosine similarity. The following code is the exact search implementation from <code>search_core.py</code>. <code>torch.inference_mode()</code> disables gradient tracking because this project does not train the model. Stable sorting resolves tied scores by document index.</p>
+<h2 id="4.-How-the-two-methods-rank-passages">4. How the two methods rank passages<a class="anchor-link" href="#4.-How-the-two-methods-rank-passages">¶</a></h2><p><strong>BM25</strong> stands for Best Matching 25. It rewards matching words, usually gives rarer matches more weight and adjusts for repeated words and passage length. The code changes text to lower case and splits it into words. It keeps common words such as the. Its settings stay fixed at <code>k1=1.5</code> and <code>b=0.75</code>. These control repeated-word credit and the length adjustment.</p>
+<p><strong>MiniLM</strong> creates an embedding for the question and compares it with every passage embedding. It sorts the passages by cosine similarity. The code below shows the actual search implementation from <code>search_core.py</code>. <code>torch.inference_mode()</code> avoids calculating changes to model weights because no training takes place. When scores tie, stable sorting keeps the original passage order.</p>
 </div>
 </div>
 </div>
@@ -7955,11 +7958,12 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="5.-Evaluate-the-fixed-questions">5. Evaluate the fixed questions<a class="anchor-link" href="#5.-Evaluate-the-fixed-questions">¶</a></h2><p><strong>Hit@1:</strong> the fraction of questions whose known source paragraph ranks first.</p>
-<p><strong>Hit@5:</strong> the fraction whose known source paragraph appears anywhere in the first five results.</p>
-<p><strong>MRR@10:</strong> reciprocal rank, averaged over questions, with zero when the source is outside the first ten results. A source at rank 1 earns 1, rank 2 earns 0.5, rank 5 earns 0.2.</p>
-<p>These are source-passage retrieval measures. They are not digit-classification accuracy, generated-answer correctness or an assessment of every possible relevant paragraph. Another paragraph could answer a question even when the known source is missed.</p>
-<p>Development results are shown separately. We do not use them to tune this fixed comparison. Query times include encoding/scoring and ranking, exclude loading/indexing, and use warmed sequential CPU requests.</p>
+<h2 id="5.-Check-the-200-evaluation-questions">5. Check the 200 evaluation questions<a class="anchor-link" href="#5.-Check-the-200-evaluation-questions">¶</a></h2><p>For each question, SQuAD identifies an expected answer paragraph. After the search, we find its position in each method's result list.</p>
+<p><strong>Hit@1:</strong> how often is the expected paragraph first?</p>
+<p><strong>Hit@5:</strong> how often is it anywhere in the first five results? For example, 190 successful questions out of 200 gives 190 / 200 = 95%.</p>
+<p><strong>MRR@10:</strong> mean reciprocal rank within the first ten results. First place earns 1, second place earns 1/2 and fifth place earns 1/5. A source outside the first ten results earns 0. We average these points over all 200 questions.</p>
+<p>These scores check for one expected paragraph. Another passage might also answer correctly but receive no credit. The scores do not judge an AI-written answer, since this program only returns passages.</p>
+<p>The 50 development questions are scored separately and are not used to change the settings. Query timing includes scoring and sorting after warm-up. It excludes model loading and the initial preparation of the passages.</p>
 </div>
 </div>
 </div>
@@ -8118,9 +8122,9 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Reading-the-results">Reading the results<a class="anchor-link" href="#Reading-the-results">¶</a></h3><p>BM25 found the known source first for <strong>169 of 200 questions (84.5%)</strong>. MiniLM did so for <strong>162 (81.0%)</strong>. In the first five results, the counts were <strong>190 (95.0%)</strong> and <strong>189 (94.5%)</strong>.</p>
-<p>The top-five difference is one question. It does not show a clear advantage for either method. BM25 was also faster in this CPU run. The useful question is where their results differ, which the next sections examine.</p>
-<p><strong>A small metric example:</strong> source ranks of 1, 2 and 20 give Hit@1 of 1/3, Hit@5 of 2/3, and MRR@10 of (1 + 1/2 + 0)/3 = 0.5. A rank is a position in a sorted result list.</p>
+<h3 id="Reading-the-results">Reading the results<a class="anchor-link" href="#Reading-the-results">¶</a></h3><p>BM25 returned the expected paragraph first for <strong>169 of 200 questions (84.5%)</strong>. MiniLM did so for <strong>162 (81.0%)</strong>.</p>
+<p>Within the first five results, BM25 found it for <strong>190 questions (95.0%)</strong> and MiniLM for <strong>189 (94.5%)</strong>. Thus BM25 had <strong>one more successful question</strong> at this cutoff. The methods did not succeed on exactly the same questions. The next sections show the differences.</p>
+<p><strong>A small scoring example:</strong> suppose three questions have their expected paragraphs at positions 1, 2 and 20. One of the three succeeds at Hit@1. Two succeed at Hit@5. MRR@10 is (1 + 1/2 + 0) / 3 = 0.5.</p>
 </div>
 </div>
 </div>
@@ -8183,8 +8187,10 @@ span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="7.-Do-the-methods-succeed-on-the-same-questions?">7. Do the methods succeed on the same questions?<a class="anchor-link" href="#7.-Do-the-methods-succeed-on-the-same-questions?">¶</a></h2><p>An overall percentage hides disagreement. The next figure separates questions where both methods find the source in the top five, only one does, or neither does.</p>
-<p>To show sampling uncertainty, we also resample whole articles 2,000 times and recompute the difference in Hit@5 (MiniLM minus BM25). Grouping by article preserves dependence between questions about the same article. This interval describes uncertainty under this sampling procedure. It cannot account for all biases in the data or pretrained model.</p>
+<h2 id="7.-Do-the-methods-succeed-on-the-same-questions?">7. Do the methods succeed on the same questions?<a class="anchor-link" href="#7.-Do-the-methods-succeed-on-the-same-questions?">¶</a></h2><p>Both methods found the expected paragraph in the first five results for <strong>183 questions</strong>. BM25 alone succeeded on <strong>7</strong>. MiniLM alone succeeded on <strong>6</strong>. Neither succeeded on <strong>4</strong>.</p>
+<p>BM25's total is 183 + 7 = <strong>190</strong>. MiniLM's is 183 + 6 = <strong>189</strong>. This explains how their totals can differ by one even though their successes differ on 13 questions.</p>
+<p>Another sample could give different totals. The code explores this by drawing groups of questions from their source articles again and again, allowing each article to be drawn more than once. It keeps questions from the same article together and repeats the calculation 2,000 times. This is called an <strong>article-level bootstrap</strong>.</p>
+<p>For each repetition, it subtracts BM25's Hit@5 from MiniLM's. The resulting 95% interval runs from about <strong>-4.5 to +4.3 percentage points</strong>. Negative values favour BM25, positive values favour MiniLM and zero is a tie. Since the range covers both sides of zero, this check does not show a clear first-five advantage. It cannot correct unclear questions or make this small collection represent every search task.</p>
 </div>
 </div>
 </div>
@@ -8255,7 +8261,9 @@ The interval includes zero. These data do not clearly distinguish the methods on
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="8.-Time-and-storage-costs">8. Time and storage costs<a class="anchor-link" href="#8.-Time-and-storage-costs">¶</a></h2><p>Keyword search builds an index of words. Semantic search first runs every paragraph through the network, then runs each new query through it. Those are separate costs. The timing below is a single local run and can change with background activity or hardware. Model loading is reported separately and is not a clean cold-download benchmark.</p>
+<h2 id="8.-Search-time-and-storage">8. Search time and storage<a class="anchor-link" href="#8.-Search-time-and-storage">¶</a></h2><p>Before a search, BM25 prepares word counts and MiniLM creates the passage embeddings. This is separate from the time needed for a new question.</p>
+<p>The <strong>median</strong> is the middle query time after all times are sorted. It was about <strong>1.93 milliseconds for BM25</strong> and <strong>8.24 milliseconds for MiniLM</strong> in the recorded run. A millisecond is one thousandth of a second. The <strong>95th percentile</strong> is the time within which about 95% of queries finish.</p>
+<p>These measurements describe this computer and this run. Background work and hardware can change them. Model loading is reported separately. Since the model was already stored locally, that time does not measure a first download.</p>
 </div>
 </div>
 </div>
@@ -8398,7 +8406,9 @@ The interval includes zero. These data do not clearly distinguish the methods on
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="9.-Inspect-successes-and-failures">9. Inspect successes and failures<a class="anchor-link" href="#9.-Inspect-successes-and-failures">¶</a></h2><p>The examples below are selected mechanically: the first question in each top-five outcome category, in the frozen test order. They are illustrations, not a replacement for the complete evaluation. Read the top-ranked paragraphs to check whether the returned text actually answers the question. This is especially important for questions that assume missing article context.</p>
+<h2 id="9.-Read-examples-where-the-methods-differ">9. Read examples where the methods differ<a class="anchor-link" href="#9.-Read-examples-where-the-methods-differ">¶</a></h2><p>The examples below are the first question in each outcome group in the saved evaluation order. They were not selected to make one method look best.</p>
+<p>The Australian question says learning, while its answer passage says education. MiniLM puts that paragraph first and BM25 puts it 384th. Another example favours BM25. A third has an incomplete question that both methods fail to answer within their first five results.</p>
+<p>Read the passages to check for the requested fact. A related subject or a high score is not enough.</p>
 </div>
 </div>
 </div>
@@ -8708,8 +8718,9 @@ The interval includes zero. These data do not clearly distinguish the methods on
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="10.-Demonstrate-a-live-search">10. Demonstrate a live search<a class="anchor-link" href="#10.-Demonstrate-a-live-search">¶</a></h2><p>Change <code>QUERY</code> below and rerun the cell. The default is the first development question, chosen before test scoring. Each method returns five passages. Scores are comparable only within a method, not across methods.</p>
-<p>An arbitrary question may have no answer in these 500 passages. The engine still returns its nearest matches and has no calibrated abstention threshold. Read the evidence before accepting a result. In the exported HTML the results are saved, not a live Python search.</p>
+<h2 id="10.-Try-a-search">10. Try a search<a class="anchor-link" href="#10.-Try-a-search">¶</a></h2><p>Change <code>QUERY</code> below and run the cell after the earlier cells. The default is the first development question, chosen before evaluation. Each method returns five passages. Read them to see whether they answer the question.</p>
+<p>BM25 and MiniLM use different scoring scales, so do not compare their raw scores. Compare the passages and their positions instead.</p>
+<p>The collection may have no answer to a new question. The program still returns its highest-scoring passages. It has no tested rule for saying no answer found. The exported HTML shows saved results. Changing a question requires the running notebook.</p>
 </div>
 </div>
 </div>
@@ -8933,18 +8944,18 @@ The interval includes zero. These data do not clearly distinguish the methods on
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="11.-Interpretation-and-limits">11. Interpretation and limits<a class="anchor-link" href="#11.-Interpretation-and-limits">¶</a></h2><p>The result is a comparison on a small, fixed corpus. Keyword matching can be strong when questions repeat names or terms in the source. Embeddings can connect different wording, but semantic similarity alone can select a related paragraph that lacks the answer.</p>
-<p>Important limits:</p>
+<h2 id="11.-What-we-learned-and-what-remains-uncertain">11. What we learned and what remains uncertain<a class="anchor-link" href="#11.-What-we-learned-and-what-remains-uncertain">¶</a></h2><p>MiniLM can find useful passages through related wording. BM25 still found slightly more expected passages overall and searched faster in this run. Both methods deserve a test on the task we actually want to solve.</p>
+<p>The results have limits:</p>
 <ul>
-<li>Source identity is a single known label, not exhaustive relevance judgment. The blank review worksheet can capture alternative valid answers.</li>
-<li>Some SQuAD questions rely on the article title or neighboring context. We retain them and disclose this limitation.</li>
-<li>Long paragraphs and all pilot paragraphs were excluded. Results need not generalize to long documents or all Wikipedia.</li>
-<li>Public benchmark text may overlap the embedding model's pretraining or fine-tuning data. We do not claim unseen-data generalization.</li>
-<li>This general-purpose MiniLM is one model. A retrieval-specific encoder could behave differently.</li>
-<li>The 50 development questions are separate by source paragraph, but articles can overlap. No hyperparameters were tuned.</li>
-<li>Latency is hardware-specific. This 500-item exact search does not establish performance at millions of documents.</li>
+<li>The score checks one expected paragraph. A different paragraph might also answer correctly. The blank review worksheet allows a person to check such alternatives later.</li>
+<li>Some questions need context from their article. We retain their original wording and include them in the results.</li>
+<li>The sample has only 500 short passages. Results may differ for long documents or other subjects.</li>
+<li>Public text may overlap MiniLM's earlier training material. We cannot assume the model has never encountered it.</li>
+<li>This is one MiniLM model. Another model could behave differently.</li>
+<li>The 50 development questions and 200 evaluation questions use different paragraphs, but can share articles. No settings were chosen to improve these scores.</li>
+<li>These times apply to one computer and a small collection. They do not predict the speed of searching millions of passages.</li>
 </ul>
-<p><strong>Connection to RAG:</strong> this project implements the retrieval stage that could supply evidence to a later language model. Generating and checking an answer would be a separate extension. No Ollama or generation service is necessary here.</p>
+<p><strong>Connection to RAG:</strong> RAG means retrieval-augmented generation. It searches for source text and gives that text to an AI model to help write an answer. This project performs the search step. Generating and checking an answer would be a separate project.</p>
 <h2 id="Sources-and-attribution">Sources and attribution<a class="anchor-link" href="#Sources-and-attribution">¶</a></h2><ol>
 <li>Rajpurkar et al. (2016), SQuAD: <a href="https://rajpurkar.github.io/SQuAD-explorer/">https://rajpurkar.github.io/SQuAD-explorer/</a> . Data: <a href="https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json">https://rajpurkar.github.io/SQuAD-explorer/dataset/dev-v1.1.json</a> . Excerpts distributed under CC BY-SA 4.0: <a href="https://creativecommons.org/licenses/by-sa/4.0/">https://creativecommons.org/licenses/by-sa/4.0/</a> . Original Wikipedia article titles are retained.</li>
 <li>Sentence Transformers MiniLM model card: <a href="https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2">https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2</a> . Apache-2.0. The exact revision is in <code>data/manifest.json</code>.</li>
