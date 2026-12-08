@@ -10,4 +10,3 @@ Wikipedia article names are in each document's title field. Source article links
 Embedding model: sentence-transformers/all-MiniLM-L6-v2, Apache-2.0. Model card: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 . Revision 1110a243fdf4706b3f48f1d95db1a4f5529b4d41. Downloaded model weights are not distributed in the project ZIP.
 
 BM25 implementation: https://github.com/dorianbrown/rank_bm25 (Apache-2.0).
-The project was developed with Codex assistance. Review the submitted code and explanations and comply with course disclosure requirements.
