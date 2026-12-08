@@ -38,7 +38,7 @@ The package pins primary dependencies. Other operating systems may require diffe
 
 The Word abstract is also the report's first page. The report and abstract are separate files because the assignment requires separate uploads. The slide cover follows `FinalProject_PPT_Template_e89.pptx`. All 19 slides have white backgrounds. Use slides 1 to 3 for the short video. Their narration in `15 minute youtube text.docx` is adapted from the abstract. For the long video, read that opening again, then continue through slides 4 to 19. The Word script is the current reading text. It is kept separately from the submission ZIP. The PowerPoint notes contain the same narration, with timing cues and report references.
 
-Use PowerPoint Slide Show for recording. Ten slides have one click reveal each. The script marks exactly where to click and what will appear. Do not read these cues aloud. The web preview shows the completed visuals without these animations. At 120 words per minute, the full script takes about 14:27 including brief pauses and a notebook demonstration. The first three slides take about 1:40. Rehearse once to check your own pace.
+Use PowerPoint Slide Show for recording. Ten slides have one click reveal each. The script marks exactly where to click and what will appear. Do not read these cues aloud. The web preview shows the completed visuals without these animations. At 120 words per minute, the full script takes about 14:16 including brief pauses and a notebook demonstration. The first three slides take about 1:40. Rehearse once to check your own pace.
 
 ## Supporting files
 
